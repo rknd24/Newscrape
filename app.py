@@ -16,6 +16,8 @@ from schemas import NewsResponse, AnalyzeRequest, ChatRequest
 # データベースの初期化
 Base.metadata.create_all(bind=engine)
 
+MAX_HISTORY = 6
+
 
 def run_ingest_job():
     """RSS取り込み + 要約の事前生成をまとめて実行する定期ジョブ"""
@@ -140,6 +142,8 @@ def chat(chat_request: ChatRequest):
     question = chat_request.question
     article_id = chat_request.article_id
     history = chat_request.history
+    history = history or []
+    history = history[-(MAX_HISTORY):]
 
     with SessionLocal() as session:
         try:

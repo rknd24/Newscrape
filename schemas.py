@@ -7,6 +7,7 @@ FastAPI はここの型から /docs（Swagger UI）も自動生成する。
 from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict
+from typing import Literal
 
 
 # --- ニュース一覧 ---
@@ -37,7 +38,7 @@ class AnalyzeRequest(BaseModel):
 
 class ChatMessage(BaseModel):
     """会話の1行。過去・現在、user・assistant を問わず全て同じ形。"""
-    role: str
+    role: Literal["user", "assistant"]
     content: str
 
 
